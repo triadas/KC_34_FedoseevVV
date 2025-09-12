@@ -4,103 +4,76 @@
 using namespace std;
 
 
+void countOfLetters(string alphabet_upper_case, string alphabet_lower_case, int frequents[], int alphabet_size, string my_string, int string_length);
+char findMostFrequent(string alphabet_lower_case, int alphabet_size, int frequents[]);
+void printHistogram(int string_length);
+
 // вариант 2 "Анализатор словаря"
-//string countLetters();
-
-string histogram(string alphabet, int count_of_letters[], int n);
-string countLetters(int line_length);
-
 int main()
 {
-    cout << countLetters(950) << endl;
+    int string_length;
+    cout << "Введите длину строки: " ;
+    cin >> string_length;
+
+    printHistogram(string_length);
 
     return 0;
 }
 
-
-string countLetters(int line_length)
+void printHistogram(int string_length)
 {
-    string result;
-
+    string text = "abcdef;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxl";
     string alphabet_lower_case = "abcdefghijklmnopqrstuvwxyz";
     string alphabet_upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    string text = "abcdef;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxl";
-    string row = text.substr(0, line_length);
-    int count_of_letters[alphabet_lower_case.length()] = {0};
+    int alphabet_size = alphabet_lower_case.length();
+    int frequents[alphabet_size] = {0};
+    string my_string = text.substr(0, string_length);
 
-    for(int i = 0; i < row.length(); i++){
-        for(int j = 0; j < alphabet_lower_case.length(); j++){
-            if(row[i] == alphabet_lower_case[j] || row[i] == alphabet_upper_case[j]){
-                count_of_letters[j]++;
-            }
-        }
-    }
+    countOfLetters(alphabet_upper_case, alphabet_lower_case, frequents, alphabet_size, my_string, string_length);
+    findMostFrequent(alphabet_lower_case, alphabet_size, frequents);
 
-    int max_el = 0;
-    int max_el_index;
-    for(int i = 0; i < alphabet_lower_case.length(); i++)
+    cout << "Ввод: строка " << my_string << endl;
+    cout << "Вывод:" << endl;
+    for(int i = 0; i < alphabet_size; i++)
     {
-        if(max_el < count_of_letters[i]){
-            max_el = count_of_letters[i];
-            max_el_index = i;
-        }
-    }
-
-    result = "Ввод: строка " + row + "\nВывод:";
-    for(int i = 0; i < alphabet_lower_case.length(); i++) // перебор цифр в массиве count_of_letters[]
-    {
-        if((int)count_of_letters[i] != 0)
+        if(frequents[i] != 0)
         {
-            result += "\n";
-            result += alphabet_lower_case[i];
-            result += ": ";
-            for(int j = 0; j < (int)count_of_letters[i]; j++)
+            cout << alphabet_lower_case[i] << ": ";
+            for(int j = 0; j < frequents[i]; j++)
             {
-                result += "*";
+                cout << "*";
             }
-    //        result += to_string (count_of_letters[i]);
+            cout << endl;
         }
-
     }
-    //
-//    result += histogram(alphabet_lower_case, count_of_letters, alphabet.length());
-    //
-    result += "\n\nчаще встречается: ";
-    result += alphabet_lower_case[max_el_index];
-
-    return result;
 }
 
-string histogram(string alphabet_lower_case, int count_of_letters[], int n)
+void countOfLetters(string alphabet_upper_case, string alphabet_lower_case, int frequents[], int alphabet_size, string my_string, int string_length)
 {
-    string result = "";
-
-    for(int i = 0; i < n; i++) // перебор цифр в массиве count_of_letters[]
+    for(int i = 0; i < string_length; i++)
     {
-        if((int)count_of_letters[i] != 0)
+        for(int j = 0; j < alphabet_size; j++)
         {
-            result += "\n";
-            result += alphabet_lower_case[i];
-            result += ": ";
-            for(int j = 0; j < (int)count_of_letters[i]; j++)
+            if(my_string[i]==alphabet_lower_case[j] || my_string[i]==alphabet_upper_case[j])
             {
-                result += "*";
+                frequents[j]++;
             }
-    //        result += to_string (count_of_letters[i]);
         }
-
     }
-
-    return result;
 }
 
-/*
- * Суммирование двух чисел
- *
- * @param a первое число.
- * @param b второе число.
- * @return возвращает сумму двух чисел.
- */
-//double sum(int const a, int const b){
-//    return a + b;
-//}
+char findMostFrequent(string alphabet_lower_case, int alphabet_size, int frequents[])
+{
+    int maxEl = 0;
+    int indexOFMax = 0;
+    for(int i = 0; i < alphabet_size; i++)
+    {
+        if(frequents[i] > maxEl)
+        {
+            maxEl = frequents[i];
+            indexOFMax = i;
+        }
+    }
+
+    return indexOFMax;
+}
