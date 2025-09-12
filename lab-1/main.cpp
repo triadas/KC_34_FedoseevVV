@@ -5,8 +5,22 @@ using namespace std;
 
 
 void countOfLetters(string alphabet_upper_case, string alphabet_lower_case, int frequents[], int alphabet_size, string my_string, int string_length);
+/*
+    функция заполняет массив frequents
+
+    @frequents[] - частоты встречи каждой из букв алфавита в строке
+    @my_string - сгенерированная строка
+    @string_length - длина сгенерированной строки
+*/
 char findMostFrequent(string alphabet_lower_case, int alphabet_size, int frequents[]);
+/*
+    @frequents[] - частоты встречи каждой из букв алфавита в строке
+    @return - самая частовстречаемая буква в строке
+*/
 void printHistogram(int string_length);
+/*
+
+*/
 
 // вариант 2 "Анализатор словаря"
 int main()
