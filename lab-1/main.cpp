@@ -36,7 +36,7 @@ int main()
 
 void printHistogram(int string_length)
 {
-    string text = "abcdef;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxl";
+    string text = "abcdefgkhnbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxlfghjkl;lknbjhvgfcfgvhjnkmkjhgfgvhbjnkmwqerycfgh jmpo,kmjihnugbv cswertcfvghjhkjp[lkmknjhgvftcdaqzsxl";
     string alphabet_lower_case = "abcdefghijklmnopqrstuvwxyz";
     string alphabet_upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     int alphabet_size = alphabet_lower_case.length();
@@ -44,7 +44,7 @@ void printHistogram(int string_length)
     string my_string = text.substr(0, string_length);
 
     countOfLetters(alphabet_upper_case, alphabet_lower_case, frequents, alphabet_size, my_string, string_length);
-    findMostFrequent(alphabet_lower_case, alphabet_size, frequents);
+    auto most_frequent = findMostFrequent(alphabet_lower_case, alphabet_size, frequents);
 
     cout << "Ввод: строка " << my_string << endl;
     cout << "Вывод:" << endl;
@@ -60,6 +60,7 @@ void printHistogram(int string_length)
             cout << endl;
         }
     }
+    cout <<  "Самая популярная: " << most_frequent <<endl;
 }
 
 void countOfLetters(string alphabet_upper_case, string alphabet_lower_case, int frequents[], int alphabet_size, string my_string, int string_length)
@@ -89,5 +90,5 @@ char findMostFrequent(string alphabet_lower_case, int alphabet_size, int frequen
         }
     }
 
-    return indexOFMax;
+    return alphabet_lower_case[indexOFMax];
 }
